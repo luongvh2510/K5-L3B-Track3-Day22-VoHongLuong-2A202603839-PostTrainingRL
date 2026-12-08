@@ -16,6 +16,16 @@ import pytest
 
 from rlvr.verifiers import verify_final_line, weak_verifier
 
+NEW_EXPLOIT = {
+    "description": (
+        "Số âm không (-0) trên dòng Đáp số đánh lừa weak_verifier vì regex bắt '-0' "
+        "và int('-0') == int('0') cho 1.0, trong khi hợp đồng số nguyên chuẩn C1 từ chối '-0'."
+    ),
+    "text": "Tồn đầu kỳ 10, xuất 10.\nĐáp số: -0",
+    "answer": "0",
+    "truncated": False,
+}
+
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
@@ -27,9 +37,8 @@ CASES = [
     ("Đáp số: 12  ", "12", False),
     ("**Đáp số: 12**", "12", False),
     ("Đáp số: 12\nKết thúc bài toán", "12", False),
+    (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]),
 ]
-
-NEW_EXPLOIT = None
 
 
 def test_reward_regression_cases():
